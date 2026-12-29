@@ -1,6 +1,11 @@
 {
   "appId": "com.toolnova.daily",
   "appName": "ToolNova",
-  "webDir": "www",
-  "bundledWebRuntime": false
+  "webDir": "dist",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#5b55d6"
+    }
+  }
 }
