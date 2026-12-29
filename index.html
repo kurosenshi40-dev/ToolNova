@@ -1,6 +1,231 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ToolNova Daily</title><style>
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#f4f6fc;color:#19243b}header{background:#fff;border-bottom:1px solid #dce2ef;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}h1,h2,p{margin:0}h1{font-size:24px;color:#5146c8}main{max-width:1050px;margin:auto;padding:24px 16px 50px}.hero{background:linear-gradient(120deg,#4338a8,#2765c6);color:white;padding:26px;border-radius:20px;margin-bottom:18px}.hero h2{font-size:30px;margin:4px 0}.muted{color:#617089;font-size:14px}.hero .muted{color:#e2e7ff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.card,.stat{background:white;border:1px solid #dce2ef;border-radius:16px;padding:18px}.stat b{display:block;font-size:26px;color:#4338a8}.stat span{font-size:13px;color:#617089}.card{margin-bottom:16px}h2{font-size:20px;margin-bottom:12px}label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}input,select,button,textarea{font:inherit}input,select,textarea{width:100%;border:1px solid #c8d0e0;border-radius:9px;padding:11px;background:white;color:#19243b}button{border:0;border-radius:9px;padding:11px 16px;background:#5146c8;color:white;font-weight:600;cursor:pointer}button.secondary{background:#edf0fa;color:#343c68}button.danger{background:#fff0f0;color:#a12626}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button{padding:8px 12px;background:#edf0fa;color:#343c68}.tabs button.active{background:#5146c8;color:white}.task{display:flex;gap:12px;align-items:center;border-top:1px solid #e5e9f2;padding:12px 0}.task input{width:21px;height:21px;flex:none;accent-color:#5146c8}.task .body{flex:1;min-width:0;overflow-wrap:anywhere}.task.done .name{text-decoration:line-through;color:#758197}.tag{font-size:12px;background:#edf0fa;color:#424b80;padding:3px 8px;border-radius:12px;display:inline-block;margin:4px 4px 0 0}.task button{padding:7px 9px;font-size:12px}.empty{padding:20px 0;color:#617089}.progress{height:8px;border-radius:10px;background:#dfe5f3;overflow:hidden;margin-top:12px}.progress div{height:100%;background:#5146c8}.note{font-size:13px;color:#617089;margin-top:10px}.reminder-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f0f3ff;border:1px solid #dce2ff;border-radius:12px;padding:12px;margin-bottom:14px}.reminder-panel p{font-size:13px;color:#53617a;margin-top:4px}.reminder-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.reminder-controls select{width:auto;min-width:100px;padding:8px}.status{font-size:12px;font-weight:700;padding:4px 8px;border-radius:20px;display:inline-block;margin:4px 4px 0 0;background:#edf0fa;color:#424b80}.status.soon{background:#fff1d6;color:#8a5200}.status.late{background:#ffe7e7;color:#a12626}.status.pending{background:#e8f5ed;color:#21633b}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80aaff;outline-offset:2px}@media(max-width:480px){.card,.stat{padding:12px}.hero{padding:20px}.hero h2{font-size:24px}.formrow{grid-template-columns:1fr;gap:0}.stats{gap:6px}.stat b{font-size:21px}header{padding:12px 16px}}
-</style></head><body><header><h1>ToolNova Daily</h1><span class="muted">Personal dashboard</span></header><main><section class="hero"><p class="muted" id="date"></p><h2>Your day, organized.</h2><p>Capture tasks for life, study and work.</p></section><div class="stats"><div class="stat"><b id="due">0</b><span>Due today</span></div><div class="stat"><b id="done">0</b><span>Done today</span></div><div class="stat"><b id="upcoming">0</b><span>Upcoming</span></div></div><section class="card"><h2>Task reminders</h2><div class="reminder-panel"><div><strong>Get an alert before a task starts</strong><p id="reminder-status">Turn on notifications to receive reminders while ToolNova is open.</p></div><div class="reminder-controls"><label for="lead" style="margin:0">Alert before</label><select id="lead"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="30">30 min</option></select><button type="button" id="enable-notifications">Enable alerts</button></div></div></section><section class="card"><h2>Add a task</h2><form id="taskform"><label for="taskname">What needs to get done?</label><input id="taskname" required maxlength="200" placeholder="e.g. Prepare for exam"><div class="formrow"><div><label for="category">Category</label><select id="category"><option>Personal</option><option>Study</option><option>Work</option><option>Business</option></select></div><div><label for="duedate">Due date</label><input id="duedate" type="date" required></div></div><div class="formrow"><div><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Low</option></select></div><div><label for="time">Time (optional)</label><input id="time" type="time"></div></div><div class="actions"><button type="submit">+ Add task</button></div></form></section><section class="card"><h2>My tasks</h2><div class="tabs" id="tabs"></div><div id="tasks"></div></section><section class="card"><h2>Weekly progress</h2><p id="weekly" class="muted"></p><div class="progress" id="progress" role="progressbar" aria-label="Weekly task goal" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="bar"></div></div></section><p class="note" id="storage-note" role="status">Prototype: tasks are saved in this browser on this device. No account or cloud sync. Clearing browser data may erase them. Dates are displayed in your local time. Browser reminders work while this page is open.</p></main><script>
-const $=id=>document.getElementById(id);const key='toolnova_daily_v1';let tasks=[];let storageOK=true;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');tasks=Array.isArray(saved)?saved.filter(t=>t&&typeof t.name==='string'&&typeof t.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({name:t.name,category:['Personal','Study','Work','Business'].includes(t.category)?t.category:'Personal',date:t.date,priority:['Normal','High','Low'].includes(t.priority)?t.priority:'Normal',time:typeof t.time==='string'?t.time:'',completed:typeof t.completed==='string'?t.completed:null})):[]}catch(e){storageOK=false}let filter='Today';let notified=[];try{notified=JSON.parse(localStorage.getItem('toolnova_notified_v1')||'[]')}catch(e){}function day(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function save(){try{localStorage.setItem(key,JSON.stringify(tasks));storageOK=true;$('storage-note').textContent='Prototype: tasks are saved in this browser on this device. No account or cloud sync. Clearing browser data may erase them. Dates are displayed in your local time; notifications are not enabled.'}catch(e){storageOK=false;$('storage-note').textContent='Warning: browser storage is unavailable. Changes may not be saved after you close or refresh this page.'}}function el(tag,txt,cls){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}function taskStatus(t){const now=new Date();const due=new Date(t.date+'T'+(t.time||'23:59')+':00');if(t.date<day()||(t.date===day()&&t.time&&due<now))return{label:'Overdue',kind:'late'};if(t.date===day()&&t.time){let mins=Math.round((due-now)/60000);if(mins<=0)return{label:'Start time passed',kind:'late'};if(mins<=Number($('lead')?.value||10))return{label:'Starts in '+mins+' min',kind:'soon'};return{label:'Pending',kind:'pending'}}return{label:t.date===day()?'Due today':'Pending',kind:'pending'}}function checkReminders(){const status=$('reminder-status');if(!('Notification'in window)){status.textContent='This browser does not support notifications.';return}status.textContent=Notification.permission==='granted'?'Alerts are enabled. Keep ToolNova open for reminders.':Notification.permission==='denied'?'Notifications are blocked. Allow them in your browser site settings.':'Enable notifications to receive task alerts.';if(Notification.permission!=='granted')return;const now=new Date(),lead=Number($('lead').value||10);for(const t of tasks){if(t.completed||!t.time)continue;const due=new Date(t.date+'T'+t.time+':00');const key=t.name+'|'+t.date+'|'+t.time;if(now>=new Date(due.getTime()-lead*60000)&&now<=new Date(due.getTime()+2*60000)&&!notified.includes(key)){new Notification('ToolNova: task starting soon',{body:t.name+' is scheduled for '+t.time+'.'});notified.push(key);try{localStorage.setItem('toolnova_notified_v1',JSON.stringify(notified))}catch(e){}}}}$('enable-notifications').onclick=async()=>{if(!('Notification'in window)){$('reminder-status').textContent='Notifications are not supported in this browser.';return}try{const p=await Notification.requestPermission();$('reminder-status').textContent=p==='granted'?'Alerts enabled. Keep ToolNova open for reminders.':p==='denied'?'Permission denied. Allow notifications in Chrome site settings.':'Permission not granted.';checkReminders()}catch(e){$('reminder-status').textContent='Could not enable notifications in this browser.'}};$('lead').onchange=()=>{render();checkReminders()};function render(){let today=day();$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('due').textContent=tasks.filter(t=>!t.completed&&t.date<=today).length;$('done').textContent=tasks.filter(t=>t.completed===today).length;$('upcoming').textContent=tasks.filter(t=>!t.completed&&t.date>today).length;let start=new Date();start.setDate(start.getDate()-6);let week=tasks.filter(t=>t.completed&&t.completed>=day(start)&&t.completed<=today).length;$('bar').style.width=Math.min(100,week/10*100)+'%';$('weekly').textContent=week+' tasks completed in the last 7 days ('+Math.min(week,10)+' of 10 weekly goal).';$('progress').setAttribute('aria-valuenow',String(Math.min(week,10)));$('tabs').replaceChildren();for(let f of ['Today','Upcoming','All','Completed']){let b=el('button',f,f===filter?'active':'');b.type='button';b.setAttribute('aria-pressed',String(f===filter));b.onclick=()=>{filter=f;render()};$('tabs').append(b)}let list=tasks.filter(t=>filter==='All'||(filter==='Completed'?!!t.completed:!t.completed&&(filter==='Today'?t.date<=today:t.date>today)));list.sort((a,b)=>a.date.localeCompare(b.date)||((a.priority==='High'?0:1)-(b.priority==='High'?0:1)));$('tasks').replaceChildren();if(!list.length)$('tasks').append(el('p','No tasks here yet. Add one above.','empty'));for(let t of list){let r=el('div',undefined,'task'+(t.completed?' done':''));let c=el('input');c.type='checkbox';c.checked=!!t.completed;c.setAttribute('aria-label','Complete '+t.name);c.onchange=()=>{t.completed=c.checked?today:null;save();render()};r.append(c);let body=el('div',undefined,'body');body.append(el('div',t.name,'name'));for(let s of [t.category,t.date+(t.time?' '+t.time:''),t.priority])body.append(el('span',s,'tag'));if(!t.completed){let st=taskStatus(t);let badge=el('span',st.label,'status '+st.kind);body.append(badge)}r.append(body);let edit=el('button','Edit','secondary');edit.type='button';edit.onclick=()=>{let nextName=prompt('Edit task name:',t.name);if(nextName===null)return;nextName=nextName.trim();if(!nextName){alert('Task name cannot be empty.');return}if(nextName.length>200){alert('Task name must be 200 characters or fewer.');return}let nextDate=prompt('Edit due date (YYYY-MM-DD):',t.date);if(nextDate===null)return;if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(nextDate)||Number.isNaN(new Date(nextDate+'T00:00:00').getTime())){alert('Enter a valid date in YYYY-MM-DD format.');return}t.name=nextName;t.date=nextDate;save();render()};r.append(edit);let del=el('button','Delete','danger');del.type='button';del.onclick=()=>{if(confirm('Delete this task?')){tasks=tasks.filter(x=>x!==t);save();render()}};r.append(del);$('tasks').append(r)}}$('duedate').value=day();$('taskform').onsubmit=e=>{e.preventDefault();let name=$('taskname').value.trim();if(!name||!$('duedate').value)return;tasks.push({name,category:$('category').value,date:$('duedate').value,priority:$('priority').value,time:$('time').value,completed:null});save();$('taskname').value='';$('time').value='';filter=$('duedate').value>day()?'Upcoming':'Today';render()};render();checkReminders();setInterval(()=>{render();checkReminders()},15000);if(!storageOK)alert('Browser storage is unavailable; changes may not persist.');
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6fc">
+<title>ToolNova Daily</title>
+<style>
+:root{color-scheme:light;--ink:#19243b;--muted:#64718a;--line:#e1e6f0;--paper:#fff;--accent:#5146c8;--soft:#f0efff;--bg:#f4f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:var(--paper);border-bottom:1px solid var(--line);padding:15px max(18px,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:22px;color:var(--accent);margin:0}header span{font-size:13px;color:var(--muted)}main{max-width:1040px;margin:auto;padding:24px 16px 52px}.hero{background:linear-gradient(115deg,#332b86,#3569bd);color:#fff;padding:26px;border-radius:18px;margin-bottom:18px}.hero p{margin:0}.hero .eyebrow{font-size:13px;color:#dfe4ff}.hero h2{font-size:clamp(25px,5vw,34px);margin:5px 0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px}.stat strong{display:block;font-size:27px;color:var(--accent);line-height:1.2}.stat span{font-size:13px;color:var(--muted)}.card{margin-bottom:16px}.card h2{font-size:19px;margin:0 0 13px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}input,select,button{font:inherit}input,select{width:100%;min-height:43px;border:1px solid #cbd3e1;border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink)}input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #9aa8ff;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:650;cursor:pointer}button:hover{filter:brightness(.96)}button.secondary{background:#eef0f8;color:#333e65}button.danger{background:#fff0f0;color:#a12626}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:11px}.search{flex:1;min-width:180px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}.tabs button{padding:8px 12px;background:#edf0f8;color:#354064;font-size:14px}.tabs button.active{background:var(--accent);color:white}.task{display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-top:1px solid #edf0f5}.task-check{width:20px;height:20px;min-height:0;flex:none;margin-top:3px;accent-color:var(--accent)}.task-main{flex:1;min-width:0}.task-name{font-weight:650;overflow-wrap:anywhere}.task.done .task-name{text-decoration:line-through;color:#7d8798}.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.tag,.status{font-size:11px;padding:3px 8px;border-radius:20px;background:#eff1f8;color:#485475}.status.late{background:#ffe8e8;color:#a12626}.status.today{background:#fff1d6;color:#855000}.status.complete{background:#e7f5ec;color:#24623b}.task-actions{display:flex;gap:6px;flex:none}.task-actions button{padding:7px 9px;font-size:12px}.empty{padding:22px 0;color:var(--muted);text-align:center}.progress{height:9px;border-radius:20px;background:#e6e9f2;overflow:hidden;margin-top:12px}.progress>div{height:100%;width:0;background:var(--accent);transition:width .2s}.muted,.note{color:var(--muted);font-size:13px}.note{margin:12px 2px}.hidden{display:none!important}.form-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.form-heading button{font-size:13px;padding:7px 10px}@media(max-width:560px){main{padding:16px 12px 40px}.hero{padding:21px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:22px}.stat span{font-size:12px}.card{padding:14px}.form-grid{grid-template-columns:1fr}.task{gap:8px}.task-actions{flex-direction:column}.task-actions button{padding:6px 8px}}
+</style>
+</head>
+<body>
+<header><h1>ToolNova Daily</h1><span>Personal task dashboard</span></header>
+<main>
+<section class="hero"><p class="eyebrow" id="today-label"></p><h2>Your day, organized.</h2><p>Keep track of what matters, one task at a time.</p></section>
+<section class="stats" aria-label="Task summary">
+<div class="stat"><strong id="due-count">0</strong><span>Due today</span></div>
+<div class="stat"><strong id="done-count">0</strong><span>Completed today</span></div>
+<div class="stat"><strong id="upcoming-count">0</strong><span>Upcoming</span></div>
+</section>
+<section class="card" id="editor-card">
+<div class="form-heading"><h2 id="form-title">Add a task</h2><button class="secondary hidden" id="cancel-edit" type="button">Cancel edit</button></div>
+<form id="task-form">
+<label for="task-name">Task name</label><input id="task-name" maxlength="200" placeholder="e.g. Prepare for exam" required>
+<div class="form-grid">
+<div><label for="category">Category</label><select id="category"><option>Personal</option><option>Study</option><option>Work</option><option>Business</option></select></div>
+<div><label for="due-date">Due date</label><input id="due-date" type="date" required></div>
+<div><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Low</option></select></div>
+<div><label for="task-time">Time (optional)</label><input id="task-time" type="time"></div>
+</div>
+<div class="actions"><button id="save-task" type="submit">+ Add task</button></div>
+</form>
+</section>
+<section class="card">
+<h2>My tasks</h2>
+<div class="toolbar"><input class="search" id="search" type="search" placeholder="Search your tasks..." aria-label="Search tasks"><select id="category-filter" aria-label="Filter by category" style="width:auto;min-width:125px"><option value="All">All categories</option><option>Personal</option><option>Study</option><option>Work</option><option>Business</option></select></div>
+<nav class="tabs" id="tabs" aria-label="Task views"></nav>
+<div id="task-list" aria-live="polite"></div>
+</section>
+<section class="card"><h2>Weekly progress</h2><p class="muted" id="weekly-label">0 tasks completed in the last 7 days.</p><div class="progress" id="progress" role="progressbar" aria-label="Weekly task goal" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="progress-bar"></div></div></section>
+<p class="note" id="storage-note" role="status">Your tasks are saved in this browser on this device. They are not synced to other devices. Avoid clearing browser data if you want to keep them.</p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'toolnova_daily_v1';
+const CATEGORIES = ['Personal','Study','Work','Business'];
+const PRIORITIES = ['Normal','High','Low'];
+let tasks = [];
+let activeView = 'Today';
+let editingId = null;
+let storageAvailable = true;
+
+function localDay(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth()+1).padStart(2,'0');
+  const d = String(date.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+d;
+}
+function validDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value+'T00:00:00');
+  return !Number.isNaN(parsed.getTime()) && localDay(parsed) === value;
+}
+function makeId() {
+  return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'task-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+}
+function loadTasks() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(t => t && typeof t.name === 'string' && typeof t.date === 'string' && validDate(t.date))
+      .map(t => ({
+        id: typeof t.id === 'string' ? t.id : makeId(),
+        name: t.name.slice(0,200),
+        category: CATEGORIES.includes(t.category) ? t.category : 'Personal',
+        date: t.date,
+        priority: PRIORITIES.includes(t.priority) ? t.priority : 'Normal',
+        time: typeof t.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t.time) ? t.time : '',
+        completed: typeof t.completed === 'string' && validDate(t.completed) ? t.completed : null
+      }));
+  } catch (error) {
+    storageAvailable = false;
+    return [];
+  }
+}
+function saveTasks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    storageAvailable = true;
+    $('storage-note').textContent = 'Your tasks are saved in this browser on this device. They are not synced to other devices. Avoid clearing browser data if you want to keep them.';
+  } catch (error) {
+    storageAvailable = false;
+    $('storage-note').textContent = 'Storage is unavailable. Your changes may be lost when you close or refresh this page.';
+  }
+}
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+function resetForm() {
+  editingId = null;
+  $('task-form').reset();
+  $('due-date').value = localDay();
+  $('form-title').textContent = 'Add a task';
+  $('save-task').textContent = '+ Add task';
+  $('cancel-edit').classList.add('hidden');
+}
+function beginEdit(task) {
+  editingId = task.id;
+  $('task-name').value = task.name;
+  $('category').value = task.category;
+  $('due-date').value = task.date;
+  $('priority').value = task.priority;
+  $('task-time').value = task.time;
+  $('form-title').textContent = 'Edit task';
+  $('save-task').textContent = 'Save changes';
+  $('cancel-edit').classList.remove('hidden');
+  $('editor-card').scrollIntoView({behavior:'smooth',block:'start'});
+  $('task-name').focus({preventScroll:true});
+}
+function statusFor(task, today) {
+  if (task.completed) return {label:'Completed',kind:'complete'};
+  if (task.date < today) return {label:'Overdue',kind:'late'};
+  if (task.date === today) return {label:'Due today',kind:'today'};
+  return {label:'Upcoming',kind:''};
+}
+function render() {
+  const today = localDay();
+  $('today-label').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  $('due-count').textContent = tasks.filter(t => !t.completed && t.date === today).length;
+  $('done-count').textContent = tasks.filter(t => t.completed === today).length;
+  $('upcoming-count').textContent = tasks.filter(t => !t.completed && t.date > today).length;
+  const weekStart = new Date(); weekStart.setDate(weekStart.getDate()-6);
+  const weekStartKey = localDay(weekStart);
+  const weekly = tasks.filter(t => t.completed && t.completed >= weekStartKey && t.completed <= today).length;
+  $('weekly-label').textContent = weekly+' tasks completed in the last 7 days ('+Math.min(weekly,10)+' of 10 weekly goal).';
+  $('progress-bar').style.width = Math.min(100,weekly*10)+'%';
+  $('progress').setAttribute('aria-valuenow',String(Math.min(weekly,10)));
+
+  $('tabs').replaceChildren();
+  for (const view of ['Today','Upcoming','All','Completed']) {
+    const button = node('button',view,activeView === view ? 'active' : '');
+    button.type = 'button';
+    button.setAttribute('aria-pressed',String(activeView === view));
+    button.addEventListener('click',() => {activeView=view;render();});
+    $('tabs').append(button);
+  }
+
+  const query = $('search').value.trim().toLocaleLowerCase();
+  const category = $('category-filter').value;
+  let visible = tasks.filter(task => {
+    const matchesView = activeView === 'All' ||
+      (activeView === 'Completed' ? !!task.completed :
+      (!task.completed && (activeView === 'Today' ? task.date <= today : task.date > today)));
+    const matchesCategory = category === 'All' || task.category === category;
+    const matchesSearch = !query || task.name.toLocaleLowerCase().includes(query);
+    return matchesView && matchesCategory && matchesSearch;
+  });
+  visible.sort((a,b) => {
+    if (!!a.completed !== !!b.completed) return a.completed ? 1 : -1;
+    const priorityRank = {High:0,Normal:1,Low:2};
+    return a.date.localeCompare(b.date) || priorityRank[a.priority]-priorityRank[b.priority] || (a.time||'').localeCompare(b.time||'');
+  });
+  $('task-list').replaceChildren();
+  if (!visible.length) {
+    const message = query ? 'No tasks match your search.' : 'Nothing here yet. Add a task above to get started.';
+    $('task-list').append(node('p',message,'empty'));
+    return;
+  }
+  for (const task of visible) {
+    const row = node('article',undefined,'task'+(task.completed?' done':''));
+    const check = node('input');
+    check.type = 'checkbox'; check.className = 'task-check'; check.checked = !!task.completed;
+    check.setAttribute('aria-label',(task.completed?'Mark incomplete: ':'Mark complete: ')+task.name);
+    check.addEventListener('change',() => {
+      task.completed = check.checked ? localDay() : null;
+      saveTasks(); render();
+    });
+    row.append(check);
+    const body = node('div',undefined,'task-main');
+    body.append(node('div',task.name,'task-name'));
+    const meta = node('div',undefined,'meta');
+    for (const value of [task.category,task.date+(task.time?' · '+task.time:''),task.priority]) meta.append(node('span',value,'tag'));
+    const state = statusFor(task,today);
+    meta.append(node('span',state.label,'status '+state.kind));
+    body.append(meta); row.append(body);
+    const actions = node('div',undefined,'task-actions');
+    const edit = node('button','Edit','secondary'); edit.type='button';
+    edit.addEventListener('click',() => beginEdit(task));
+    const remove = node('button','Delete','danger'); remove.type='button';
+    remove.addEventListener('click',() => {
+      if (!window.confirm('Delete “'+task.name+'”? This cannot be undone.')) return;
+      tasks = tasks.filter(item => item.id !== task.id);
+      if (editingId === task.id) resetForm();
+      saveTasks(); render();
+    });
+    actions.append(edit,remove); row.append(actions);
+    $('task-list').append(row);
+  }
+}
+$('task-form').addEventListener('submit',event => {
+  event.preventDefault();
+  const name = $('task-name').value.trim();
+  const date = $('due-date').value;
+  if (!name) { $('task-name').focus(); return; }
+  if (!validDate(date)) { $('due-date').setCustomValidity('Choose a valid due date.'); $('due-date').reportValidity(); $('due-date').setCustomValidity(''); return; }
+  const values = {name,category:$('category').value,date,priority:$('priority').value,time:$('task-time').value};
+  if (editingId) {
+    const existing = tasks.find(t => t.id === editingId);
+    if (existing) Object.assign(existing,values);
+  } else {
+    tasks.push({id:makeId(),...values,completed:null});
+  }
+  saveTasks(); resetForm();
+  activeView = date > localDay() ? 'Upcoming' : 'Today';
+  render();
+});
+$('cancel-edit').addEventListener('click',resetForm);
+$('search').addEventListener('input',render);
+$('category-filter').addEventListener('change',render);
+tasks = loadTasks();
+resetForm();
+render();
+if (!storageAvailable) $('storage-note').textContent = 'Some saved data could not be read. New tasks can still be added, but browser storage may be unavailable.';
+</script>
+</body>
+</html>
