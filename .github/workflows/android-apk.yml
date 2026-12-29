@@ -12,7 +12,7 @@ on:
       - ".github/workflows/android-apk.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android:
@@ -55,3 +55,9 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish public Android download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.0.0 android/app/build/outputs/apk/debug/app-debug.apk --title "ToolNova Android 2.0.0" --notes "ToolNova Android test release. Includes local sign-up/sign-in, task planning, calendar, focus timer and profile. Accounts and tasks are stored on this device; no cloud sync is configured. This is a debug-signed APK for direct testing, not a Play Store release."
