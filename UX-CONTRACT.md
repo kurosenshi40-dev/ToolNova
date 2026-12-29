@@ -25,7 +25,8 @@
 - Persistent destinations: Today, Calendar, Focus, Profile.
 - Task create/edit: bottom sheet with explicit close and save actions.
 - Mobile: one-column layout, fixed bottom navigation and quick-add button.
-- Data: device-local storage; no cloud account or cross-device sync is currently configured.
+- Authentication: local sign-up/sign-in uses a salted PBKDF2 password hash stored on this device; there is no email verification or server-side identity provider.
+- Data: profile and task records are device-local; local sign-in works only on the device where the account was created. There is no cloud account or cross-device sync.
 
 ## Async and resilience
 - Task data is stored locally on the device.
