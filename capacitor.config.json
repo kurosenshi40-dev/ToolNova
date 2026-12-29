@@ -1,0 +1,6 @@
+{
+  "appId": "com.toolnova.daily",
+  "appName": "ToolNova",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
