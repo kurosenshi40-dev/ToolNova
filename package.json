@@ -1,17 +1,20 @@
 {
-  "name": "toolnova-daily",
-  "version": "1.0.0",
+  "name": "toolnova",
+  "version": "2.0.0",
   "private": true,
-  "description": "ToolNova Daily Android app",
+  "description": "ToolNova personal productivity app",
   "scripts": {
-    "build": "mkdir -p www && cp index.html www/index.html",
+    "build": "vite build",
+    "dev": "vite --host 0.0.0.0",
     "android:sync": "npm run build && cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
-    "@capacitor/core": "^7.4.3"
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/local-notifications": "^7.0.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.3"
+    "@capacitor/cli": "^7.4.3",
+    "vite": "^6.3.5"
   }
 }
